@@ -2,6 +2,8 @@
 
 Клиент для OpenAI-совместимых API на iPhone и Apple Watch.
 
+![Vektor](docs/preview.png)
+
 - **iOS 17.2+** (`Vektor`)
 - **watchOS 10.2+** (`VektorWatch`)
 - **SwiftUI**, SwiftData, Keychain, WatchConnectivity
