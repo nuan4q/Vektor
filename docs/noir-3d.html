@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vektor — 3D Noir Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "file:///C:/Users/david/.gemini/config/skills/app-preview-craft/node_modules/three/build/three.module.js",
+        "three/addons/": "file:///C:/Users/david/.gemini/config/skills/app-preview-craft/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1600px;
+      height: 920px;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 620px at 72% 45%, rgba(255, 255, 255, 0.06), transparent 68%),
+        radial-gradient(700px 460px at 20% 20%, rgba(255, 255, 255, 0.03), transparent 70%),
+        linear-gradient(180deg, #07080a 0%, #050507 68%, #020203 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      color: #f5f5f7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      width: 1600px;
+      height: 920px;
+      padding: 64px 84px;
+      display: grid;
+      grid-template-columns: 580px 1fr;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    /* Subtle studio floor */
+    .floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 170px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.6) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Left minimalist column */
+    .left {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 0 18px;
+      z-index: 2;
+    }
+
+    .corner-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .corner-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 19px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+      display: block;
+    }
+
+    .corner-name {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #f5f5f7;
+    }
+
+    .corner-sub {
+      font-size: 15px;
+      font-weight: 500;
+      color: #8e8e93;
+      margin-top: 2px;
+    }
+
+    .copy {
+      margin: auto 0;
+    }
+
+    h1 {
+      font-size: 68px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      color: #f5f5f7;
+      margin-bottom: 22px;
+    }
+
+    h1 em {
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #d1d1d6;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .subtitle {
+      font-size: 22px;
+      line-height: 1.46;
+      color: #98989d;
+      font-weight: 400;
+      letter-spacing: -0.012em;
+      max-width: 500px;
+    }
+
+    .tags {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 15px;
+      font-weight: 500;
+      color: #e5e5ea;
+      letter-spacing: -0.01em;
+    }
+
+    /* Right 3D Stage */
+    .right {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 24px;
+    }
+
+    .iphone-3d {
+      height: 760px;
+      width: auto;
+      display: block;
+      margin-right: -40px;
+      filter: drop-shadow(0 36px 56px rgba(0, 0, 0, 0.9));
+    }
+
+    #watch-canvas {
+      width: 390px;
+      height: 480px;
+      display: block;
+      margin-bottom: 42px;
+      filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.92));
+    }
+  </style>
+</head>
+<body>
+  <div class="floor"></div>
+  <div class="canvas">
+    <div class="left">
+      <div class="corner-brand">
+        <img class="corner-logo" src="assets/app-icon.png" alt="Vektor" />
+        <div>
+          <div class="corner-name">Vektor</div>
+          <div class="corner-sub">iPhone · Apple Watch</div>
+        </div>
+      </div>
+
+      <div class="copy">
+        <h1>Модели ИИ.<em>Везде с вами.</em></h1>
+        <p class="subtitle">
+          Нативный SwiftUI-клиент: потоковые ответы, формулы LaTeX, голосовой ввод и автономный чат на часах.
+        </p>
+      </div>
+
+      <div class="tags">
+        <span class="tag">iOS 17.2+</span>
+        <span class="tag">watchOS 10.2+</span>
+        <span class="tag">SSE · LaTeX</span>
+        <span class="tag">Keychain</span>
+      </div>
+    </div>
+
+    <div class="right">
+      <img class="iphone-3d" src="assets/iphone-noir-3d.png" alt="3D iPhone 17 Pro" />
+      <canvas id="watch-canvas" width="780" height="960"></canvas>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const canvas = document.getElementById('watch-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(780, 960, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(28, 780 / 960, 0.1, 50);
+    camera.position.set(0, 0.05, 6.4);
+
+    // Studio noir lights (zero blue - pure neutral white/silver rim)
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(3, 4, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xe5e5ea, 2.8);
+    rimLight.position.set(-4, 2, -2);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xd1d1d6, 0.9);
+    fillLight.position.set(0, -3, 3);
+    scene.add(fillLight);
+
+    function roundedRectShape(w, h, r) {
+      const s = new THREE.Shape();
+      const x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y);
+      s.lineTo(x + w - r, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r);
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r);
+      s.quadraticCurveTo(x, y, x + r, y);
+      return s;
+    }
+
+    const watchGroup = new THREE.Group();
+
+    // Titanium dark case
+    const caseShape = roundedRectShape(1.52, 1.84, 0.34);
+    const caseGeo = new THREE.ExtrudeGeometry(caseShape, {
+      depth: 0.34,
+      bevelEnabled: true,
+      bevelThickness: 0.06,
+      bevelSize: 0.055,
+      bevelSegments: 10,
+      curveSegments: 24
+    });
+    caseGeo.center();
+
+    const titaniumMat = new THREE.MeshStandardMaterial({
+      color: 0x26282e,
+      metalness: 0.88,
+      roughness: 0.24
+    });
+    const watchCase = new THREE.Mesh(caseGeo, titaniumMat);
+    watchGroup.add(watchCase);
+
+    // Glossy black bezel glass rim
+    const bezelShape = roundedRectShape(1.42, 1.74, 0.30);
+    const bezelGeo = new THREE.ExtrudeGeometry(bezelShape, {
+      depth: 0.04,
+      bevelEnabled: true,
+      bevelThickness: 0.02,
+      bevelSize: 0.02,
+      bevelSegments: 6,
+      curveSegments: 24
+    });
+    bezelGeo.center();
+    const glassBezelMat = new THREE.MeshPhysicalMaterial({
+      color: 0x050507,
+      metalness: 0.1,
+      roughness: 0.06,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05
+    });
+    const bezelMesh = new THREE.Mesh(bezelGeo, glassBezelMat);
+    bezelMesh.position.z = 0.20;
+    watchGroup.add(bezelMesh);
+
+    // Sport band top & bottom
+    const bandMat = new THREE.MeshStandardMaterial({
+      color: 0x16181c,
+      metalness: 0.05,
+      roughness: 0.72
+    });
+    const bandShape = roundedRectShape(0.88, 0.72, 0.12);
+    const bandGeo = new THREE.ExtrudeGeometry(bandShape, {
+      depth: 0.10,
+      bevelEnabled: true,
+      bevelThickness: 0.02,
+      bevelSize: 0.02,
+      bevelSegments: 4
+    });
+    bandGeo.center();
+
+    const topBand = new THREE.Mesh(bandGeo, bandMat);
+    topBand.position.set(0, 1.12, -0.02);
+    topBand.rotation.x = 0.18;
+    watchGroup.add(topBand);
+
+    const botBand = new THREE.Mesh(bandGeo, bandMat);
+    botBand.position.set(0, -1.12, -0.02);
+    botBand.rotation.x = -0.18;
+    watchGroup.add(botBand);
+
+    // Digital Crown + Side Button
+    const crownGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.11, 28);
+    const crownMesh = new THREE.Mesh(crownGeo, titaniumMat);
+    crownMesh.rotation.z = Math.PI / 2;
+    crownMesh.position.set(0.84, 0.34, 0.02);
+    watchGroup.add(crownMesh);
+
+    const sideBtnShape = roundedRectShape(0.05, 0.36, 0.02);
+    const sideBtnGeo = new THREE.ExtrudeGeometry(sideBtnShape, {
+      depth: 0.05,
+      bevelEnabled: true,
+      bevelThickness: 0.01,
+      bevelSize: 0.01,
+      bevelSegments: 3
+    });
+    sideBtnGeo.center();
+    const sideBtn = new THREE.Mesh(sideBtnGeo, titaniumMat);
+    sideBtn.rotation.y = Math.PI / 2;
+    sideBtn.position.set(0.81, -0.22, 0.01);
+    watchGroup.add(sideBtn);
+
+    // Screen with rounded alpha mask & watch-home.png
+    const texLoader = new THREE.TextureLoader();
+    texLoader.load('assets/watch-home.png', (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+
+      const scrShape = roundedRectShape(1.28, 1.58, 0.24);
+      const scrGeo = new THREE.ShapeGeometry(scrShape, 24);
+      // Normalize UVs to 0..1 across scrShape
+      const pos = scrGeo.attributes.position;
+      const uv = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        uv[i * 2] = (pos.getX(i) + 1.28 / 2) / 1.28;
+        uv[i * 2 + 1] = (pos.getY(i) + 1.58 / 2) / 1.58;
+      }
+      scrGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+
+      const scrMat = new THREE.MeshBasicMaterial({ map: tex });
+      const scrMesh = new THREE.Mesh(scrGeo, scrMat);
+      scrMesh.position.z = 0.242;
+      watchGroup.add(scrMesh);
+
+      // Pose matching iPhone 17 Pro noir
+      watchGroup.rotation.set(0.05, -0.32, 0.02);
+      scene.add(watchGroup);
+
+      renderer.render(scene, camera);
+      window.__WATCH_READY = true;
+    });
+  </script>
+</body>
+</html>
