@@ -24,6 +24,7 @@ VektorWatch/             приложение для Apple Watch
 Packages/VektorCore/     общие модели, сеть, аудио, разбор Markdown/LaTeX
 Packages/SwiftUIMath/    рендеринг математических формул
 tools/                   генерация .xcodeproj, проверка и сборка unsigned IPA
+docs/                    презентация и рендеры для README
 ```
 
 ## Сборка
