@@ -1,0 +1,800 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4D1E1A445579E385D026670E /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7EAFF976C9BC95BF8CF773B /* AppModel.swift */; };
+		FFF64643C983BAA65F46D72C /* VektorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBBCE4C9E689E867554A570E /* VektorApp.swift */; };
+		2799B2AB175D9D4A11D97B4C /* ChatRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91EF168B7316DF9519D764A1 /* ChatRepository.swift */; };
+		E26C1371BFB1D684CB1E130F /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE326157577E2E22C65DF4FC /* PersistenceModels.swift */; };
+		A2C52EAA260B0E1D5026B8DD /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B19164151FBFF9CAF34F4F /* SettingsStore.swift */; };
+		5000DC55FD786ECEAD5C7991 /* ArtifactPreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D15980746F8E1F42337E4252 /* ArtifactPreviewSheet.swift */; };
+		E5F362D3C93C7B67E2016A1A /* AttachmentThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67239B53369CE3673B19380 /* AttachmentThumbnailView.swift */; };
+		DA82A6F54DE7E3824E25BD2F /* ChatScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B8975A5776A291C0CE65ADD /* ChatScreen.swift */; };
+		1D87A5C7B22C77A3B8F6CE49 /* ChatShaderBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F921C508C57E506866EC295D /* ChatShaderBackgroundView.swift */; };
+		303A5A2DFB32D7B3D8106C78 /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6276D6DF00EAAFDA47332EBC /* ChatViewModel.swift */; };
+		57DA935484D5022D48FF76DA /* ComposerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926D696E1C31BD568CCCFBB9 /* ComposerBar.swift */; };
+		3447A758509120A7E9AAC16F /* ConversationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7964F5D34154A99656A0D4D /* ConversationListView.swift */; };
+		50B64694E99393E861E7991E /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C64FC9C7C38F5ACC2C8EA0 /* MessageBubbleView.swift */; };
+		BA35D7749BBBA731C77EC5E7 /* PhotoLightboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E11F1CFBB3963717E9D504 /* PhotoLightboxView.swift */; };
+		35F62EB71811A9E127167B66 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E192E77D3F00F00DC789573 /* AppearanceSettingsView.swift */; };
+		BC6CAC28C7F08B77723ADB6B /* ChatSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C21D455D74534C553561C24C /* ChatSettingsView.swift */; };
+		C0A77F17E4DC381DECA41E8B /* DataSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF83A5F12A52CD5942070B /* DataSettingsView.swift */; };
+		163DCD6B4F06F9CECC319BB6 /* GatewayEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3519DEADA0C63480F80B4C2 /* GatewayEditorView.swift */; };
+		CDE4ADF24FB3CD3AC197808E /* PresetsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 343092EEA8357AFD4DC180D3 /* PresetsSettingsView.swift */; };
+		9A152BE9F1B2AF7EA73E7C03 /* SearchSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91AFBA1B9C68CEDA8BFD1029 /* SearchSettingsView.swift */; };
+		5DBE8C381F15D4BE7EF4D00F /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D41A87B817B1857224C457 /* SettingsScreen.swift */; };
+		AEEFAEFC01F4DB445767B0F5 /* SlashPromptsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 949C3E6DEB8CDA64F80197C1 /* SlashPromptsSettingsView.swift */; };
+		A018833816C758721805D1E2 /* VoiceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C9EA5C7086FFE594CB2C86 /* VoiceSettingsView.swift */; };
+		6ACCD3DC8672378DAFF18E12 /* WatchBridgeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B46715821302E07416239499 /* WatchBridgeSettingsView.swift */; };
+		55752C3D57C2F5ACB419DE01 /* LiveDictation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7089B9FCD8A9C94114A1A32E /* LiveDictation.swift */; };
+		16C8EC5957A84849D3BB82D3 /* UpdateReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F904A95AC9B5184B82AA52 /* UpdateReminder.swift */; };
+		2110C0404E2808E5343B4DF2 /* VektorShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB90216A8E3C4553B5AF3525 /* VektorShortcuts.swift */; };
+		34A8AD137E67CADD58044781 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13C75729E1459639FD3D6CF2 /* Assets.xcassets */; };
+		741B44EC14E0144BBDA151D0 /* en.lproj in Resources */ = {isa = PBXBuildFile; fileRef = A9C6E78C25495D75EC2416BC /* en.lproj */; };
+		C904435D9076DFDC090633BB /* ru.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 6C177C2A2C7B016DC5CA99D3 /* ru.lproj */; };
+		E9D3EF5930AFB85A3709B441 /* PhoneSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32919401048F7FD12C5F9A8A /* PhoneSyncService.swift */; };
+		7970614B0B3C1D4159EBD397 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4F2B13DF8C1CD5DCD5CE8EC6 /* Assets.xcassets */; };
+		89373E6B41C3BBB8D7ACA5CD /* en.lproj in Resources */ = {isa = PBXBuildFile; fileRef = D2AA2974DED152451F38C469 /* en.lproj */; };
+		F8CDEA45571719337AB6D711 /* ru.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 9B49E2CB714028B53BA6EA73 /* ru.lproj */; };
+		8BC81F0280A86E265CE964AC /* VektorWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CD1BDCC6506321A71C265A /* VektorWatchApp.swift */; };
+		FFC667746CD017636C95F516 /* WatchCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C95F4FF0992F27F33F913B6 /* WatchCallView.swift */; };
+		D9BAA6D4E05C5014496169C5 /* WatchConversationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3465953E8E278877B6D6369C /* WatchConversationListView.swift */; };
+		699B88B14F640A0B2FA42281 /* WatchConversationThreadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F0FE52321CA616586E06166 /* WatchConversationThreadView.swift */; };
+		AB372715BB6B847A6F393B97 /* WatchModelPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3995F67D810A87A2BCE9892E /* WatchModelPickerView.swift */; };
+		CE8BBDEB61AF9309A0941C1B /* WatchSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF0DBBB4C326091D1FAC239 /* WatchSettingsView.swift */; };
+		CB948898B2B3BB0D804AA9CD /* WatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAC424AF8E7A70E55485672B /* WatchStore.swift */; };
+		34B435F0B47FB44045EB1D09 /* WatchSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59F71F42A43F483D37B8682 /* WatchSyncService.swift */; };
+		907CB09655745BB7EB051BF3 /* VektorCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3C2AA156D11BCCC45BE7293D /* VektorCore */; };
+		725DE7F2A1BC3DE99A6AF2A6 /* VektorCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6706AF85E0DB588F4BC2323F /* VektorCore */; };
+		FB92442DF869E3B4881401C6 /* VektorWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = D854CB6193B3173CA8C9868F /* VektorWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7AB9CBB2CD0DC46B91396214 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1318FC74E6E3B7A2DD2A2016 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DB13B73271927152544B20EE;
+			remoteInfo = VektorWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		81282C05BAE864E07F6870C2 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				FB92442DF869E3B4881401C6 /* VektorWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A7EAFF976C9BC95BF8CF773B /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		EBBCE4C9E689E867554A570E /* VektorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VektorApp.swift; sourceTree = "<group>"; };
+		91EF168B7316DF9519D764A1 /* ChatRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRepository.swift; sourceTree = "<group>"; };
+		BE326157577E2E22C65DF4FC /* PersistenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceModels.swift; sourceTree = "<group>"; };
+		C4B19164151FBFF9CAF34F4F /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		D15980746F8E1F42337E4252 /* ArtifactPreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtifactPreviewSheet.swift; sourceTree = "<group>"; };
+		F67239B53369CE3673B19380 /* AttachmentThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentThumbnailView.swift; sourceTree = "<group>"; };
+		3B8975A5776A291C0CE65ADD /* ChatScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatScreen.swift; sourceTree = "<group>"; };
+		F921C508C57E506866EC295D /* ChatShaderBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatShaderBackgroundView.swift; sourceTree = "<group>"; };
+		6276D6DF00EAAFDA47332EBC /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+		926D696E1C31BD568CCCFBB9 /* ComposerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerBar.swift; sourceTree = "<group>"; };
+		D7964F5D34154A99656A0D4D /* ConversationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationListView.swift; sourceTree = "<group>"; };
+		C9C64FC9C7C38F5ACC2C8EA0 /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubbleView.swift; sourceTree = "<group>"; };
+		96E11F1CFBB3963717E9D504 /* PhotoLightboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLightboxView.swift; sourceTree = "<group>"; };
+		0E192E77D3F00F00DC789573 /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettingsView.swift; sourceTree = "<group>"; };
+		C21D455D74534C553561C24C /* ChatSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSettingsView.swift; sourceTree = "<group>"; };
+		9BEF83A5F12A52CD5942070B /* DataSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataSettingsView.swift; sourceTree = "<group>"; };
+		E3519DEADA0C63480F80B4C2 /* GatewayEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayEditorView.swift; sourceTree = "<group>"; };
+		343092EEA8357AFD4DC180D3 /* PresetsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetsSettingsView.swift; sourceTree = "<group>"; };
+		91AFBA1B9C68CEDA8BFD1029 /* SearchSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSettingsView.swift; sourceTree = "<group>"; };
+		F1D41A87B817B1857224C457 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		949C3E6DEB8CDA64F80197C1 /* SlashPromptsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlashPromptsSettingsView.swift; sourceTree = "<group>"; };
+		B1C9EA5C7086FFE594CB2C86 /* VoiceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSettingsView.swift; sourceTree = "<group>"; };
+		B46715821302E07416239499 /* WatchBridgeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridgeSettingsView.swift; sourceTree = "<group>"; };
+		7089B9FCD8A9C94114A1A32E /* LiveDictation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveDictation.swift; sourceTree = "<group>"; };
+		01F904A95AC9B5184B82AA52 /* UpdateReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateReminder.swift; sourceTree = "<group>"; };
+		EB90216A8E3C4553B5AF3525 /* VektorShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VektorShortcuts.swift; sourceTree = "<group>"; };
+		13C75729E1459639FD3D6CF2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A9C6E78C25495D75EC2416BC /* en.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = en.lproj; sourceTree = "<group>"; };
+		6C177C2A2C7B016DC5CA99D3 /* ru.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ru.lproj; sourceTree = "<group>"; };
+		32919401048F7FD12C5F9A8A /* PhoneSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSyncService.swift; sourceTree = "<group>"; };
+		67787B494EDA8ACB8FE49E10 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D20F3BE74F65914C3C72F868 /* Vektor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Vektor.entitlements; sourceTree = "<group>"; };
+		4F2B13DF8C1CD5DCD5CE8EC6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D2AA2974DED152451F38C469 /* en.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = en.lproj; sourceTree = "<group>"; };
+		9B49E2CB714028B53BA6EA73 /* ru.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ru.lproj; sourceTree = "<group>"; };
+		C63D78EDC38E917B1C9E46DA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		821F8244905FA66F2FBA7439 /* VektorWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VektorWatch.entitlements; sourceTree = "<group>"; };
+		57CD1BDCC6506321A71C265A /* VektorWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VektorWatchApp.swift; sourceTree = "<group>"; };
+		4C95F4FF0992F27F33F913B6 /* WatchCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCallView.swift; sourceTree = "<group>"; };
+		3465953E8E278877B6D6369C /* WatchConversationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConversationListView.swift; sourceTree = "<group>"; };
+		2F0FE52321CA616586E06166 /* WatchConversationThreadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConversationThreadView.swift; sourceTree = "<group>"; };
+		3995F67D810A87A2BCE9892E /* WatchModelPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModelPickerView.swift; sourceTree = "<group>"; };
+		6EF0DBBB4C326091D1FAC239 /* WatchSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSettingsView.swift; sourceTree = "<group>"; };
+		DAC424AF8E7A70E55485672B /* WatchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchStore.swift; sourceTree = "<group>"; };
+		C59F71F42A43F483D37B8682 /* WatchSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncService.swift; sourceTree = "<group>"; };
+		37945D3924D2F370F91BBA89 /* Vektor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Vektor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D854CB6193B3173CA8C9868F /* VektorWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VektorWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5DE7FD28423EA86F4AAC87C3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				907CB09655745BB7EB051BF3 /* VektorCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A799F48B6A34EED80A9C671E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				725DE7F2A1BC3DE99A6AF2A6 /* VektorCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2AE983CEED39760D957F6DC1 /* Vektor */ = {
+			isa = PBXGroup;
+			children = (
+				0044E51B2C05E52ADC24B089 /* App */,
+				F65F7F41188A5F85877FA29C /* Data */,
+				DA38C5A71FB759BC010F8FAC /* Features */,
+				017826DC0CAE7A4D8852C451 /* Platform */,
+				9734046369D023D69ECACA91 /* Resources */,
+				9A92B12DC8CD150FAA160A9D /* Sync */,
+				67787B494EDA8ACB8FE49E10 /* Info.plist */,
+				D20F3BE74F65914C3C72F868 /* Vektor.entitlements */,
+			);
+			path = Vektor;
+			sourceTree = "<group>";
+		};
+		0044E51B2C05E52ADC24B089 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A7EAFF976C9BC95BF8CF773B /* AppModel.swift */,
+				EBBCE4C9E689E867554A570E /* VektorApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F65F7F41188A5F85877FA29C /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				91EF168B7316DF9519D764A1 /* ChatRepository.swift */,
+				BE326157577E2E22C65DF4FC /* PersistenceModels.swift */,
+				C4B19164151FBFF9CAF34F4F /* SettingsStore.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		DA38C5A71FB759BC010F8FAC /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				715F5B2E1A2FC03CDD4D2B7C /* Chat */,
+				EEE2A7B75C90FE234FA014AB /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		715F5B2E1A2FC03CDD4D2B7C /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				D15980746F8E1F42337E4252 /* ArtifactPreviewSheet.swift */,
+				F67239B53369CE3673B19380 /* AttachmentThumbnailView.swift */,
+				3B8975A5776A291C0CE65ADD /* ChatScreen.swift */,
+				F921C508C57E506866EC295D /* ChatShaderBackgroundView.swift */,
+				6276D6DF00EAAFDA47332EBC /* ChatViewModel.swift */,
+				926D696E1C31BD568CCCFBB9 /* ComposerBar.swift */,
+				D7964F5D34154A99656A0D4D /* ConversationListView.swift */,
+				C9C64FC9C7C38F5ACC2C8EA0 /* MessageBubbleView.swift */,
+				96E11F1CFBB3963717E9D504 /* PhotoLightboxView.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		EEE2A7B75C90FE234FA014AB /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				0E192E77D3F00F00DC789573 /* AppearanceSettingsView.swift */,
+				C21D455D74534C553561C24C /* ChatSettingsView.swift */,
+				9BEF83A5F12A52CD5942070B /* DataSettingsView.swift */,
+				E3519DEADA0C63480F80B4C2 /* GatewayEditorView.swift */,
+				343092EEA8357AFD4DC180D3 /* PresetsSettingsView.swift */,
+				91AFBA1B9C68CEDA8BFD1029 /* SearchSettingsView.swift */,
+				F1D41A87B817B1857224C457 /* SettingsScreen.swift */,
+				949C3E6DEB8CDA64F80197C1 /* SlashPromptsSettingsView.swift */,
+				B1C9EA5C7086FFE594CB2C86 /* VoiceSettingsView.swift */,
+				B46715821302E07416239499 /* WatchBridgeSettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		017826DC0CAE7A4D8852C451 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				7089B9FCD8A9C94114A1A32E /* LiveDictation.swift */,
+				01F904A95AC9B5184B82AA52 /* UpdateReminder.swift */,
+				EB90216A8E3C4553B5AF3525 /* VektorShortcuts.swift */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		9734046369D023D69ECACA91 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				13C75729E1459639FD3D6CF2 /* Assets.xcassets */,
+				A9C6E78C25495D75EC2416BC /* en.lproj */,
+				6C177C2A2C7B016DC5CA99D3 /* ru.lproj */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9A92B12DC8CD150FAA160A9D /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				32919401048F7FD12C5F9A8A /* PhoneSyncService.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		155882B95619BE06347F6634 /* VektorWatch */ = {
+			isa = PBXGroup;
+			children = (
+				5B85DFFA42AF3344ED5032E3 /* Resources */,
+				C63D78EDC38E917B1C9E46DA /* Info.plist */,
+				821F8244905FA66F2FBA7439 /* VektorWatch.entitlements */,
+				57CD1BDCC6506321A71C265A /* VektorWatchApp.swift */,
+				4C95F4FF0992F27F33F913B6 /* WatchCallView.swift */,
+				3465953E8E278877B6D6369C /* WatchConversationListView.swift */,
+				2F0FE52321CA616586E06166 /* WatchConversationThreadView.swift */,
+				3995F67D810A87A2BCE9892E /* WatchModelPickerView.swift */,
+				6EF0DBBB4C326091D1FAC239 /* WatchSettingsView.swift */,
+				DAC424AF8E7A70E55485672B /* WatchStore.swift */,
+				C59F71F42A43F483D37B8682 /* WatchSyncService.swift */,
+			);
+			path = VektorWatch;
+			sourceTree = "<group>";
+		};
+		5B85DFFA42AF3344ED5032E3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4F2B13DF8C1CD5DCD5CE8EC6 /* Assets.xcassets */,
+				D2AA2974DED152451F38C469 /* en.lproj */,
+				9B49E2CB714028B53BA6EA73 /* ru.lproj */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2A44C54E23411059C3A1A1E1 = {
+			isa = PBXGroup;
+			children = (
+				2AE983CEED39760D957F6DC1 /* Vektor */,
+				155882B95619BE06347F6634 /* VektorWatch */,
+				433D647A17039DC680DEAE8F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		433D647A17039DC680DEAE8F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				37945D3924D2F370F91BBA89 /* Vektor.app */,
+				D854CB6193B3173CA8C9868F /* VektorWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CF89717E37F65B73F831632F /* Vektor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4B2D29E2BBA3FA960DAA581 /* Build configuration list for PBXNativeTarget "Vektor" */;
+			buildPhases = (
+				3A1D09AE0ECE7AC8BE17C9F7 /* Sources */,
+				5DE7FD28423EA86F4AAC87C3 /* Frameworks */,
+				C367D962AF1828717DB202DD /* Resources */,
+				81282C05BAE864E07F6870C2 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7BD48682059E6A3FC8B92016 /* PBXTargetDependency */,
+			);
+			name = Vektor;
+			packageProductDependencies = (
+				3C2AA156D11BCCC45BE7293D /* VektorCore */,
+			);
+			productName = Vektor;
+			productReference = 37945D3924D2F370F91BBA89 /* Vektor.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DB13B73271927152544B20EE /* VektorWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE002CA2178D625EA98BA8DA /* Build configuration list for PBXNativeTarget "VektorWatch" */;
+			buildPhases = (
+				3D870535258DD355D3E3E0AA /* Sources */,
+				A799F48B6A34EED80A9C671E /* Frameworks */,
+				179D3496D887A8F866D61AB8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VektorWatch;
+			packageProductDependencies = (
+				6706AF85E0DB588F4BC2323F /* VektorCore */,
+			);
+			productName = VektorWatch;
+			productReference = D854CB6193B3173CA8C9868F /* VektorWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1318FC74E6E3B7A2DD2A2016 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					CF89717E37F65B73F831632F = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					DB13B73271927152544B20EE = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = 887D4B5F61EA6AAAF609F3AC /* Build configuration list for PBXProject "Vektor" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ru,
+				Base,
+			);
+			mainGroup = 2A44C54E23411059C3A1A1E1;
+			packageReferences = (
+				6E558D9DA2F1D51ECC5AC16B /* XCLocalSwiftPackageReference "Packages/VektorCore" */,
+			);
+			productRefGroup = 433D647A17039DC680DEAE8F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CF89717E37F65B73F831632F /* Vektor */,
+				DB13B73271927152544B20EE /* VektorWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C367D962AF1828717DB202DD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				34A8AD137E67CADD58044781 /* Assets.xcassets in Resources */,
+				741B44EC14E0144BBDA151D0 /* en.lproj in Resources */,
+				C904435D9076DFDC090633BB /* ru.lproj in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		179D3496D887A8F866D61AB8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7970614B0B3C1D4159EBD397 /* Assets.xcassets in Resources */,
+				89373E6B41C3BBB8D7ACA5CD /* en.lproj in Resources */,
+				F8CDEA45571719337AB6D711 /* ru.lproj in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3A1D09AE0ECE7AC8BE17C9F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D1E1A445579E385D026670E /* AppModel.swift in Sources */,
+				FFF64643C983BAA65F46D72C /* VektorApp.swift in Sources */,
+				2799B2AB175D9D4A11D97B4C /* ChatRepository.swift in Sources */,
+				E26C1371BFB1D684CB1E130F /* PersistenceModels.swift in Sources */,
+				A2C52EAA260B0E1D5026B8DD /* SettingsStore.swift in Sources */,
+				5000DC55FD786ECEAD5C7991 /* ArtifactPreviewSheet.swift in Sources */,
+				E5F362D3C93C7B67E2016A1A /* AttachmentThumbnailView.swift in Sources */,
+				DA82A6F54DE7E3824E25BD2F /* ChatScreen.swift in Sources */,
+				1D87A5C7B22C77A3B8F6CE49 /* ChatShaderBackgroundView.swift in Sources */,
+				303A5A2DFB32D7B3D8106C78 /* ChatViewModel.swift in Sources */,
+				57DA935484D5022D48FF76DA /* ComposerBar.swift in Sources */,
+				3447A758509120A7E9AAC16F /* ConversationListView.swift in Sources */,
+				50B64694E99393E861E7991E /* MessageBubbleView.swift in Sources */,
+				BA35D7749BBBA731C77EC5E7 /* PhotoLightboxView.swift in Sources */,
+				35F62EB71811A9E127167B66 /* AppearanceSettingsView.swift in Sources */,
+				BC6CAC28C7F08B77723ADB6B /* ChatSettingsView.swift in Sources */,
+				C0A77F17E4DC381DECA41E8B /* DataSettingsView.swift in Sources */,
+				163DCD6B4F06F9CECC319BB6 /* GatewayEditorView.swift in Sources */,
+				CDE4ADF24FB3CD3AC197808E /* PresetsSettingsView.swift in Sources */,
+				9A152BE9F1B2AF7EA73E7C03 /* SearchSettingsView.swift in Sources */,
+				5DBE8C381F15D4BE7EF4D00F /* SettingsScreen.swift in Sources */,
+				AEEFAEFC01F4DB445767B0F5 /* SlashPromptsSettingsView.swift in Sources */,
+				A018833816C758721805D1E2 /* VoiceSettingsView.swift in Sources */,
+				6ACCD3DC8672378DAFF18E12 /* WatchBridgeSettingsView.swift in Sources */,
+				55752C3D57C2F5ACB419DE01 /* LiveDictation.swift in Sources */,
+				16C8EC5957A84849D3BB82D3 /* UpdateReminder.swift in Sources */,
+				2110C0404E2808E5343B4DF2 /* VektorShortcuts.swift in Sources */,
+				E9D3EF5930AFB85A3709B441 /* PhoneSyncService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3D870535258DD355D3E3E0AA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8BC81F0280A86E265CE964AC /* VektorWatchApp.swift in Sources */,
+				FFC667746CD017636C95F516 /* WatchCallView.swift in Sources */,
+				D9BAA6D4E05C5014496169C5 /* WatchConversationListView.swift in Sources */,
+				699B88B14F640A0B2FA42281 /* WatchConversationThreadView.swift in Sources */,
+				AB372715BB6B847A6F393B97 /* WatchModelPickerView.swift in Sources */,
+				CE8BBDEB61AF9309A0941C1B /* WatchSettingsView.swift in Sources */,
+				CB948898B2B3BB0D804AA9CD /* WatchStore.swift in Sources */,
+				34B435F0B47FB44045EB1D09 /* WatchSyncService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7BD48682059E6A3FC8B92016 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DB13B73271927152544B20EE /* VektorWatch */;
+			targetProxy = 7AB9CBB2CD0DC46B91396214 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1FEF218C4C57CE118AD5A8A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				WATCHOS_DEPLOYMENT_TARGET = 10.2;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				ENABLE_MODULE_VERIFIER = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1 $(inherited)";
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+			};
+			name = Debug;
+		};
+		D49EF4AC7029FD1A8C1140E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				WATCHOS_DEPLOYMENT_TARGET = 10.2;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				ENABLE_MODULE_VERIFIER = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		37DFA5B08B537ED795DA8C5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				WATCHOS_DEPLOYMENT_TARGET = 10.2;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				ENABLE_MODULE_VERIFIER = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1 $(inherited)";
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Vektor/Vektor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Vektor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vektor;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vektor.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Debug;
+		};
+		C470EC00AA31CB50E16CAE4C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				WATCHOS_DEPLOYMENT_TARGET = 10.2;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				ENABLE_MODULE_VERIFIER = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				VALIDATE_PRODUCT = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1 $(inherited)";
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Vektor/Vektor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Vektor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vektor;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vektor.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Release;
+		};
+		76A8B671C6FA81D4A940D487 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				WATCHOS_DEPLOYMENT_TARGET = 10.2;
+				SDKROOT = watchos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				ENABLE_MODULE_VERIFIER = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1 $(inherited)";
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VektorWatch/VektorWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VektorWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vektor;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vektor.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		8F51BD26AC9A59667CBBDFC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				WATCHOS_DEPLOYMENT_TARGET = 10.2;
+				SDKROOT = watchos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				ENABLE_MODULE_VERIFIER = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				VALIDATE_PRODUCT = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1 $(inherited)";
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VektorWatch/VektorWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VektorWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vektor;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vektor.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		887D4B5F61EA6AAAF609F3AC /* Build configuration list for PBXProject "Vektor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1FEF218C4C57CE118AD5A8A /* Debug */,
+				D49EF4AC7029FD1A8C1140E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A4B2D29E2BBA3FA960DAA581 /* Build configuration list for PBXNativeTarget "Vektor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				37DFA5B08B537ED795DA8C5E /* Debug */,
+				C470EC00AA31CB50E16CAE4C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AE002CA2178D625EA98BA8DA /* Build configuration list for PBXNativeTarget "VektorWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				76A8B671C6FA81D4A940D487 /* Debug */,
+				8F51BD26AC9A59667CBBDFC1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		6E558D9DA2F1D51ECC5AC16B /* XCLocalSwiftPackageReference "Packages/VektorCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/VektorCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3C2AA156D11BCCC45BE7293D /* VektorCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6E558D9DA2F1D51ECC5AC16B /* XCLocalSwiftPackageReference "Packages/VektorCore" */;
+			productName = VektorCore;
+		};
+		6706AF85E0DB588F4BC2323F /* VektorCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6E558D9DA2F1D51ECC5AC16B /* XCLocalSwiftPackageReference "Packages/VektorCore" */;
+			productName = VektorCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1318FC74E6E3B7A2DD2A2016 /* Project object */;
+}

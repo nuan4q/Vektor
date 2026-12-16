@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Vektor использует камеру, чтобы вы могли сделать фото и прикрепить его к сообщению.";
+"NSMicrophoneUsageDescription" = "Vektor записывает ваш голос, чтобы преобразовать вопрос в текстовое сообщение.";
+"NSSpeechRecognitionUsageDescription" = "Vektor отправляет речь в службу распознавания Apple для перевода в текст.";
+"NSPhotoLibraryUsageDescription" = "Vektor прикрепляет выбранное вами фото к сообщению.";

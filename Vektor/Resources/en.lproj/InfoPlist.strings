@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Vektor uses the camera when you take a photo to attach to a message.";
+"NSMicrophoneUsageDescription" = "Vektor records your voice so it can turn a spoken question into a message.";
+"NSSpeechRecognitionUsageDescription" = "Vektor sends your speech to Apple's speech recognition service to turn it into text.";
+"NSPhotoLibraryUsageDescription" = "Vektor attaches a photo you choose to your message.";

@@ -1,0 +1,12 @@
+.DS_Store
+DerivedData/
+*.ipa
+*.dSYM
+*.dSYM.zip
+xcuserdata/
+.swiftpm/
+Packages/*/build/
+Packages/*/.build/
+*.log
+__pycache__/
+*.pyc
