@@ -5,15 +5,15 @@
   <title>Vektor — Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/frames/devices.min.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1600px;
-      height: 1000px;
+      height: 920px;
       overflow: hidden;
-      background: radial-gradient(1100px 680px at 50% 0%, #ffffff 0%, #f5f5f7 72%, #eceef2 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fb 55%, #f2f4f8 100%);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
       color: #1d1d1f;
       -webkit-font-smoothing: antialiased;
@@ -21,48 +21,68 @@
 
     .canvas {
       width: 1600px;
-      height: 1000px;
-      padding: 58px 80px 0;
-      display: flex;
-      flex-direction: column;
+      height: 920px;
+      padding: 64px 88px;
+      display: grid;
+      grid-template-columns: 640px 1fr;
       align-items: center;
+      gap: 64px;
       position: relative;
     }
 
-    .header {
-      text-align: center;
-      max-width: 820px;
-      z-index: 5;
+    /* Left Column */
+    .left {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 0 20px;
     }
 
-    .pill {
-      display: inline-flex;
+    /* Top-left prominent Logo */
+    .corner-brand {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.045);
-      border: 1px solid rgba(0, 0, 0, 0.07);
-      font-size: 13px;
-      font-weight: 600;
-      color: #515154;
-      letter-spacing: -0.01em;
-      margin-bottom: 18px;
+      gap: 18px;
     }
 
-    .pill img {
-      width: 18px;
-      height: 18px;
-      border-radius: 4px;
+    .corner-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.14),
+        0 2px 6px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+      display: block;
+    }
+
+    .corner-name {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #1d1d1f;
+    }
+
+    .corner-sub {
+      font-size: 16px;
+      font-weight: 500;
+      color: #86868b;
+      margin-top: 2px;
+    }
+
+    /* Main Copy */
+    .copy {
+      margin: auto 0;
     }
 
     h1 {
-      font-size: 62px;
+      font-size: 74px;
       font-weight: 700;
       letter-spacing: -0.04em;
-      line-height: 1.04;
+      line-height: 1.03;
       color: #1d1d1f;
-      margin-bottom: 14px;
+      margin-bottom: 24px;
     }
 
     h1 em {
@@ -70,34 +90,55 @@
       font-style: italic;
       font-weight: 400;
       color: #3a3a3c;
+      display: block;
+      margin-top: 4px;
     }
 
     .subtitle {
-      font-size: 21px;
-      line-height: 1.42;
-      color: #6e6e73;
+      font-size: 25px;
+      line-height: 1.44;
+      color: #515154;
       font-weight: 400;
-      letter-spacing: -0.012em;
+      letter-spacing: -0.015em;
+      max-width: 560px;
     }
 
-    .stage {
-      flex: 1;
-      width: 100%;
+    /* Bottom minimal tags */
+    .tags {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      font-size: 16px;
+      font-weight: 600;
+      color: #1d1d1f;
+      letter-spacing: -0.01em;
+    }
+
+    /* Right Column: Balanced Devices */
+    .right {
+      height: 100%;
+      display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 56px;
-      padding-bottom: 42px;
-      position: relative;
+      gap: 44px;
     }
 
     /* Real iPhone 16 Pro PNG Bezel (1350x2760) */
     .iphone-real {
       position: relative;
-      width: 342px;
+      height: 760px;
       aspect-ratio: 1350 / 2760;
-      filter: drop-shadow(0 32px 48px rgba(0, 0, 0, 0.18)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.08));
-      z-index: 3;
+      filter: drop-shadow(0 30px 46px rgba(0, 0, 0, 0.16)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.07));
+      flex-shrink: 0;
     }
 
     .iphone-real .screen-slot {
@@ -128,19 +169,13 @@
       pointer-events: none;
     }
 
-    /* Real Apple Watch S8 CSS Frame */
+    /* Real Apple Watch S8 */
     .watch-slot {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      margin-bottom: 24px;
-      filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.18)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.08));
-      z-index: 2;
-    }
-
-    .watch-scale {
-      transform: scale(0.92);
-      transform-origin: bottom center;
+      justify-content: center;
+      filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.16)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.07));
+      flex-shrink: 0;
     }
 
     .device-apple-watch-s8 .device-screen img {
@@ -149,66 +184,52 @@
       object-fit: cover;
       display: block;
     }
-
-    .iphone-secondary {
-      width: 296px;
-      margin-bottom: 12px;
-      opacity: 0.98;
-      z-index: 2;
-    }
   </style>
 </head>
 <body>
   <div class="canvas">
-    <div class="header">
-      <div class="pill">
-        <img src="assets/app-icon.png" alt="Vektor" />
-        <span>Vektor · iPhone &amp; Apple Watch</span>
+    <div class="left">
+      <div class="corner-brand">
+        <img class="corner-logo" src="assets/app-icon.png" alt="Vektor" />
+        <div>
+          <div class="corner-name">Vektor</div>
+          <div class="corner-sub">iPhone · Apple Watch</div>
+        </div>
       </div>
-      <h1>Модели ИИ. <em>На каждом экране.</em></h1>
-      <p class="subtitle">
-        Нативный клиент на SwiftUI: потоковые ответы, формулы LaTeX, голос и автономная работа с запястья.
-      </p>
+
+      <div class="copy">
+        <h1>Модели ИИ.<em>Везде с вами.</em></h1>
+        <p class="subtitle">
+          Нативный SwiftUI-клиент: потоковые ответы, формулы LaTeX, голосовой ввод и автономный чат на часах.
+        </p>
+      </div>
+
+      <div class="tags">
+        <span class="tag">iOS 17.2+</span>
+        <span class="tag">watchOS 10.2+</span>
+        <span class="tag">SSE · LaTeX</span>
+        <span class="tag">Keychain</span>
+      </div>
     </div>
 
-    <div class="stage">
-      <!-- Left: Apple Watch Home -->
-      <div class="watch-slot">
-        <div class="watch-scale">
-          <div class="device device-apple-watch-s8">
-            <div class="device-frame">
-              <img class="device-screen" src="assets/watch-home.png" alt="Watch Home" />
-            </div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Center: Real iPhone 16 Pro Natural Titanium -->
+    <div class="right">
       <div class="iphone-real">
         <div class="screen-slot">
-          <img src="assets/iphone-chat.png" alt="iPhone Chat" />
+          <img src="assets/iphone-chat.png" alt="Vektor на iPhone" />
         </div>
-        <img class="bezel-overlay" src="assets/frames/iphone-16-pro.png" alt="iPhone 16 Pro Frame" />
+        <img class="bezel-overlay" src="assets/frames/iphone-16-pro.png" alt="iPhone 16 Pro" />
       </div>
 
-      <!-- Right: Apple Watch Call -->
       <div class="watch-slot">
-        <div class="watch-scale">
-          <div class="device device-apple-watch-s8">
-            <div class="device-frame">
-              <img class="device-screen" src="assets/watch-call.png" alt="Watch Call" />
-            </div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
+        <div class="device device-apple-watch-s8">
+          <div class="device-frame">
+            <img class="device-screen" src="assets/watch-home.png" alt="Vektor на Apple Watch" />
           </div>
+          <div class="device-stripe"></div>
+          <div class="device-header"></div>
+          <div class="device-sensors"></div>
+          <div class="device-btns"></div>
+          <div class="device-power"></div>
         </div>
       </div>
     </div>
