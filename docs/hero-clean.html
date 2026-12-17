@@ -2,17 +2,25 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <title>Vektor — Clean 3D Hero</title>
+  <title>Vektor — 3D Studio Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "file:///C:/Users/david/.gemini/config/skills/app-preview-craft/node_modules/three/build/three.module.js",
+        "three/addons/": "file:///C:/Users/david/.gemini/config/skills/app-preview-craft/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1600px;
       height: 920px;
       overflow: hidden;
-      background: radial-gradient(1200px 760px at 50% 42%, #ffffff 0%, #f5f6f8 68%, #eceef2 100%);
+      background: radial-gradient(1100px 760px at 50% 45%, #ffffff 0%, #f5f6f8 70%, #eceef2 100%);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -26,20 +34,44 @@
       justify-content: center;
     }
 
-    /* Giant centered gray wordmark behind devices */
+    /* Studio background seamless (no horizon line) */
+
+    /* Sculpted gradient background wordmark */
     .bg-word {
       position: absolute;
       left: 50%;
-      top: 50%;
+      top: 49%;
       transform: translate(-50%, -52%);
-      font-size: 430px;
+      font-size: 515px;
       font-weight: 800;
       letter-spacing: -0.055em;
       line-height: 1;
-      color: rgba(29, 29, 31, 0.14);
+      background: linear-gradient(180deg, rgba(29, 29, 31, 0.34) 0%, rgba(29, 29, 31, 0.16) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       user-select: none;
       white-space: nowrap;
       z-index: 1;
+    }
+
+    /* Back WebGL 3D spheres layer (behind devices) */
+    #orbs-back {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 920px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Front WebGL 3D spheres layer (subtle foreground depth) */
+    #orbs-front {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 920px;
+      pointer-events: none;
+      z-index: 5;
     }
 
     /* Centered 3D devices */
@@ -49,88 +81,65 @@
       align-items: flex-end;
       justify-content: center;
       z-index: 3;
-      margin-top: 20px;
+      margin-top: 22px;
+    }
+
+    .iphone-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      margin-right: -185px;
+      z-index: 3;
+    }
+
+    .watch-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 14px;
+      margin-left: -36px;
+      z-index: 4;
     }
 
     .iphone {
       height: 780px;
       width: auto;
       display: block;
-      margin-right: -185px;
-      filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.14));
-      z-index: 3;
+      filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.13));
     }
 
     .watch {
-      height: 520px;
+      height: 516px;
       width: auto;
       display: block;
-      margin-bottom: 12px;
-      margin-left: -40px;
-      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.16));
-      z-index: 4;
+      filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.15));
     }
 
-    /* Glossy 3D studio spheres */
-    .orb {
+    /* Soft grounded contact shadows on the studio floor */
+    .contact-shadow-phone {
       position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 26px;
       border-radius: 50%;
-      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.08) 48%, transparent 76%);
+      filter: blur(8px);
+      z-index: -1;
     }
 
-    /* Large metallic chrome sphere (left of phone) */
-    .orb-chrome-lg {
-      width: 112px;
-      height: 112px;
-      left: 396px;
-      top: 505px;
-      z-index: 2;
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #e5e7eb 24%, #9ca3af 58%, #4b5563 86%, #1f2937 100%);
-      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.18), inset -8px -10px 18px rgba(0, 0, 0, 0.25);
-    }
-
-    /* Pearl white/silver sphere (upper left near phone edge) */
-    .orb-pearl {
-      width: 78px;
-      height: 78px;
-      left: 444px;
-      top: 416px;
-      z-index: 2;
-      background: radial-gradient(circle at 30% 26%, #ffffff 0%, #f3f4f6 38%, #d1d5db 75%, #9ca3af 100%);
-      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.16), inset -5px -6px 14px rgba(0, 0, 0, 0.14);
-    }
-
-    /* Small chrome sphere (bottom left) */
-    .orb-chrome-sm {
-      width: 58px;
-      height: 58px;
-      left: 438px;
-      top: 706px;
-      z-index: 2;
-      background: radial-gradient(circle at 34% 28%, #ffffff 0%, #e5e7eb 28%, #6b7280 72%, #1f2937 100%);
-      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.16);
-    }
-
-    /* Graphite obsidian sphere (right behind watch) */
-    .orb-obsidian {
-      width: 94px;
-      height: 94px;
-      left: 1110px;
-      top: 344px;
-      z-index: 2;
-      background: radial-gradient(circle at 32% 28%, #9ca3af 0%, #4b5563 24%, #1f2937 64%, #090a0d 100%);
-      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.22), inset -6px -8px 16px rgba(255, 255, 255, 0.08);
-    }
-
-    /* Terracotta glass sphere (accent pop, bottom right) */
-    .orb-terracotta {
-      width: 64px;
-      height: 64px;
-      left: 1142px;
-      top: 660px;
-      z-index: 5;
-      background: radial-gradient(circle at 30% 26%, #ffd7c4 0%, #fb923c 28%, #ea580c 66%, #9a3412 100%);
-      box-shadow: 0 16px 28px rgba(234, 88, 12, 0.28), inset -4px -6px 12px rgba(0, 0, 0, 0.22);
+    .contact-shadow-watch {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.08) 48%, transparent 76%);
+      filter: blur(7px);
+      z-index: -1;
     }
   </style>
 </head>
@@ -138,16 +147,160 @@
   <div class="stage">
     <div class="bg-word">Vektor</div>
 
-    <div class="orb orb-chrome-lg"></div>
-    <div class="orb orb-pearl"></div>
-    <div class="orb orb-chrome-sm"></div>
-    <div class="orb orb-obsidian"></div>
-    <div class="orb orb-terracotta"></div>
+    <canvas id="orbs-back" width="3200" height="1840"></canvas>
 
     <div class="devices">
-      <img class="iphone" src="assets/iphone-studio-3d.png" alt="3D iPhone 17 Pro" />
-      <img class="watch" src="assets/watch-studio-3d.png" alt="3D Apple Watch Ultra 2" />
+      <div class="iphone-wrap">
+        <div class="contact-shadow-phone"></div>
+        <img class="iphone" src="assets/iphone-studio-3d.png" alt="3D iPhone 17 Pro" />
+      </div>
+      <div class="watch-wrap">
+        <div class="contact-shadow-watch"></div>
+        <img class="watch" src="assets/watch-studio-3d.png" alt="3D Apple Watch Ultra 2" />
+      </div>
     </div>
+
+    <canvas id="orbs-front" width="3200" height="1840"></canvas>
   </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    function createScene(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(3200, 1840, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const env = new RoomEnvironment();
+      // Boost bright softbox contrast inside RoomEnvironment so chrome & glossy clearcoat sparkle
+      scene.environment = pmrem.fromScene(env, 0.025).texture;
+
+      const camera = new THREE.PerspectiveCamera(32, 1600 / 920, 0.1, 100);
+      camera.position.set(0, 0, 10);
+
+      const key = new THREE.DirectionalLight(0xffffff, 2.8);
+      key.position.set(-4, 6, 7);
+      scene.add(key);
+
+      const rim = new THREE.DirectionalLight(0xffffff, 2.2);
+      rim.position.set(5, 3, -3);
+      scene.add(rim);
+
+      const fill = new THREE.DirectionalLight(0xf5f5f7, 1.1);
+      fill.position.set(0, -4, 4);
+      scene.add(fill);
+
+      return { renderer, scene, camera };
+    }
+
+    // Soft studio drop shadow sprite for each floating 3D sphere
+    function makeShadowTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 8, 128, 128, 120);
+      g.addColorStop(0, 'rgba(0,0,0,0.28)');
+      g.addColorStop(0.45, 'rgba(0,0,0,0.10)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const shadowTex = makeShadowTexture();
+    const geo = new THREE.SphereGeometry(1, 96, 64);
+
+    function addOrb(scene, { x, y, z, r, material, floorShadowY = null, shadowScale = 1.15 }) {
+      const mesh = new THREE.Mesh(geo, material);
+      mesh.scale.setScalar(r);
+      mesh.position.set(x, y, z);
+      scene.add(mesh);
+
+      if (floorShadowY !== null) {
+        const sMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+        const sPlane = new THREE.Mesh(new THREE.PlaneGeometry(r * 2.5 * shadowScale, r * 0.65 * shadowScale), sMat);
+        sPlane.position.set(x + 0.08, floorShadowY, z - 0.1);
+        sPlane.rotation.x = -Math.PI / 2.25;
+        scene.add(sPlane);
+      }
+    }
+
+    // Back layer (behind iPhone & Watch)
+    const back = createScene('orbs-back');
+
+    // Mirror Chrome material (just like app-preview-craft chrome)
+    const chromeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf4f5f8,
+      metalness: 1.0,
+      roughness: 0.05,
+      envMapIntensity: 1.55,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02
+    });
+
+    // Pearl Glossy Glass material
+    const pearlMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      metalness: 0.06,
+      roughness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.03,
+      ior: 1.5,
+      reflectivity: 1.0,
+      envMapIntensity: 1.45
+    });
+
+    // Dark Titanium Glossy Obsidian
+    const obsidianMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1e2026,
+      metalness: 0.72,
+      roughness: 0.09,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.03,
+      envMapIntensity: 1.65
+    });
+
+    // Warm Terracotta / Copper Glossy Glass
+    const copperMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe85d1a,
+      metalness: 0.25,
+      roughness: 0.06,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+      ior: 1.55,
+      reflectivity: 1.0,
+      envMapIntensity: 1.6
+    });
+
+    // Left large mirror-chrome sphere (tucked behind left edge of phone)
+    addOrb(back.scene, { x: -2.05, y: -0.35, z: -0.4, r: 0.62, material: chromeMat, floorShadowY: -2.02 });
+    // Left upper pearl glass sphere
+    addOrb(back.scene, { x: -2.02, y: 0.48, z: -0.7, r: 0.36, material: pearlMat });
+    // Right upper obsidian titanium sphere (behind Apple Watch)
+    addOrb(back.scene, { x: 2.15, y: 0.68, z: -0.5, r: 0.48, material: obsidianMat });
+    // Subtle small distant chrome sphere top-left
+    addOrb(back.scene, { x: -2.65, y: 1.05, z: -1.2, r: 0.22, material: chromeMat });
+
+    back.renderer.render(back.scene, back.camera);
+
+    // Front layer (foreground accent spheres with studio floor shadows)
+    const front = createScene('orbs-front');
+    // Small sparkling chrome sphere resting bottom-left
+    addOrb(front.scene, { x: -1.78, y: -1.55, z: 0.5, r: 0.28, material: chromeMat, floorShadowY: -1.86 });
+    // Glossy copper/terracotta accent sphere resting bottom-right beside Watch
+    addOrb(front.scene, { x: 2.38, y: -1.38, z: 0.6, r: 0.32, material: copperMat, floorShadowY: -1.76 });
+
+    front.renderer.render(front.scene, front.camera);
+    window.__ORBS_READY = true;
+  </script>
 </body>
 </html>
